@@ -1,0 +1,23 @@
+# Gizli bilgiler ve yerel veriler depoya eklenmemelidir
+.env
+.env.local
+
+# Bağımlılıklar
+node_modules/
+
+# SQLite veritabanı ve WAL dosyaları
+data.db
+data.db-shm
+data.db-wal
+data.db-journal
+
+# Bot çalışma zamanı verileri (kalp atışı vb.)
+.data/
+
+# Günlükler
+logs/
+*.log
+
+# İşletim sistemi / editör dosyaları
+.DS_Store
+Thumbs.db

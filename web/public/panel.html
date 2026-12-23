@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08080c" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Kontrol Paneli — Weston</title>
+    <link rel="icon" type="image/png" href="/img/weston-logo-64.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/panel.css" />
+    <script src="/js/common.js" defer></script>
+    <script src="/js/panel-core.js" defer></script>
+    <script src="/js/panel-forms.js" defer></script>
+    <script src="/js/panel-modals.js" defer></script>
+    <script src="/js/panel-views.js" defer></script>
+    <script src="/js/panel.js" defer></script>
+  </head>
+  <body class="panel-body">
+    <a class="skip-link" href="#viewRoot">İçeriğe geç</a>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Panel menüsü">
+      <div class="sidebar-head">
+        <a class="brand" href="/" aria-label="Weston tanıtım sayfası">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/img/weston-logo-64.png" alt="" width="40" height="40" />
+          </span>
+          <span class="brand-text">
+            <strong>Weston</strong>
+            <small id="brandSub">Kontrol Paneli</small>
+          </span>
+        </a>
+        <button type="button" class="icon-btn icon-btn-sm sidebar-close" id="sidebarClose" aria-label="Menüyü kapat">
+          <span data-icon="x" data-size="17"></span>
+        </button>
+      </div>
+
+      <nav class="side-nav" id="sideNav" aria-label="Bölümler">
+        <p class="side-label">Yönetim</p>
+        <a class="side-link" href="#genel" data-view="genel">
+          <span data-icon="layoutGrid" data-size="18"></span>
+          Genel Bakış
+        </a>
+        <a class="side-link" href="#ozellikler" data-view="ozellikler">
+          <span data-icon="sliders" data-size="18"></span>
+          Özellikler
+          <span class="nav-count" id="navFeatureCount">—</span>
+        </a>
+        <a class="side-link" href="#komutlar" data-view="komutlar">
+          <span data-icon="terminal" data-size="18"></span>
+          Komutlar
+        </a>
+
+        <p class="side-label">Bot</p>
+        <a class="side-link" href="#bot" data-view="bot">
+          <span data-icon="bot" data-size="18"></span>
+          Bot Bilgisi
+        </a>
+        <a class="side-link" href="#aktivite" data-view="aktivite">
+          <span data-icon="activity" data-size="18"></span>
+          Aktivite
+        </a>
+
+        <p class="side-label">Bağlantılar</p>
+        <a class="side-link" href="/davet" id="addServerLink">
+          <span data-icon="plus" data-size="18"></span>
+          Sunucu Ekle
+        </a>
+        <a class="side-link" href="/" target="_blank" rel="noopener">
+          <span data-icon="globe" data-size="18"></span>
+          Tanıtım Sayfası
+          <span data-icon="externalLink" data-size="13" class="nav-ext"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-user" id="sideUser" hidden>
+          <span class="side-user-avatar" id="sideUserAvatar" aria-hidden="true"></span>
+          <span class="side-user-text">
+            <strong id="sideUserName">—</strong>
+            <span class="side-user-role" id="sideUserRole">—</span>
+          </span>
+        </div>
+
+        <div class="bot-mini" id="botMini">
+          <span class="bot-mini-avatar" id="botMiniAvatar">
+            <img src="/img/weston-logo-64.png" alt="" width="36" height="36" />
+          </span>
+          <span class="bot-mini-text">
+            <strong id="botMiniName">Weston</strong>
+            <span>
+              <span class="status-dot loading" id="botMiniDot"></span>
+              <span id="botMiniStatus">Durum kontrol ediliyor…</span>
+            </span>
+          </span>
+        </div>
+        <button type="button" class="side-link side-logout" id="logoutBtn">
+          <span data-icon="logOut" data-size="18"></span>
+          Çıkış Yap
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button
+          type="button"
+          class="icon-btn menu-btn"
+          id="menuBtn"
+          aria-label="Menüyü aç"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <span data-icon="menu" data-size="19"></span>
+        </button>
+
+        <div class="topbar-title">
+          <span class="topbar-eyebrow" id="viewEyebrow">Kontrol Paneli</span>
+          <h1 id="viewTitle">Yükleniyor…</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="status-pill" id="botStatusPill" title="Bot durumu">
+            <span class="status-dot loading" id="botStatusDot"></span>
+            <span id="botStatusText">Durum…</span>
+          </span>
+
+          <label class="guild-switcher" for="guildSelect" title="Sunucu seç">
+            <span id="guildAvatarSlot" aria-hidden="true"></span>
+            <select id="guildSelect" aria-label="Sunucu seç"></select>
+            <span class="select-chevron" aria-hidden="true"><span data-icon="chevronDown" data-size="15"></span></span>
+          </label>
+
+          <button type="button" class="icon-btn" id="refreshBtn" aria-label="Verileri yenile" title="Verileri yenile">
+            <span data-icon="refresh" data-size="17"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="panel-main" id="viewRoot" tabindex="-1">
+        <div class="loading-state">
+          <span class="spinner"></span>
+          <span>Panel yükleniyor…</span>
+        </div>
+      </main>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="itemModalRoot"></div>
+    <div id="confirmRoot"></div>
+  </body>
+</html>

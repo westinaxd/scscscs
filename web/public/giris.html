@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08080c" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Discord ile Giriş — Weston</title>
+    <link rel="icon" type="image/png" href="/img/weston-logo-64.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/common.js" defer></script>
+    <script src="/js/giris.js" defer></script>
+  </head>
+  <body class="auth-page">
+    <div class="auth-shell">
+      <div class="auth-top">
+        <a class="brand" href="/" aria-label="Weston ana sayfa">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/img/weston-logo-64.png" alt="" width="40" height="40" />
+          </span>
+          <span class="brand-text">
+            <strong>Weston</strong>
+            <small>Discord Botu</small>
+          </span>
+        </a>
+        <a class="back-link" href="/">
+          <span data-icon="chevronLeft" data-size="16"></span>
+          Ana sayfaya dön
+        </a>
+      </div>
+
+      <div class="auth-card">
+        <aside class="auth-side">
+          <p class="eyebrow">Sunucu Yöneticileri İçin</p>
+          <h2>Weston’ı yönetmek için Discord hesabınla giriş yap.</h2>
+          <p>
+            Hesabınla giriş yaptığında Weston’ın bulunduğu ve yönetici olduğun sunucuları görürsün.
+            Başka sunucuların ayarlarına erişemezsin.
+          </p>
+
+          <div class="auth-points">
+            <div class="auth-point">
+              <span class="auth-point-icon"><span data-icon="userCheck" data-size="17"></span></span>
+              <span>
+                <strong>Şifre yok</strong>
+                <small>Discord hesabınla giriş yaparsın; ayrıca bir şifre hatırlaman gerekmez.</small>
+              </span>
+            </div>
+            <div class="auth-point">
+              <span class="auth-point-icon"><span data-icon="shield" data-size="17"></span></span>
+              <span>
+                <strong>Yalnızca yönetici olduğun sunucular</strong>
+                <small>Sunucu sahibi ya da Yönetici iznine sahip olmadığın sunucular panelde görünmez.</small>
+              </span>
+            </div>
+            <div class="auth-point">
+              <span class="auth-point-icon"><span data-icon="bot" data-size="17"></span></span>
+              <span>
+                <strong>Botu sonra ekleyebilirsin</strong>
+                <small>Giriş yaptıktan sonra Weston’ı sunucuna ekleyebilir ya da zaten ekliyse yönetmeye başlayabilirsin.</small>
+              </span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="auth-form-panel">
+          <span class="auth-lock" aria-hidden="true"><span data-icon="discord" data-size="22"></span></span>
+          <h1>Panele giriş yap</h1>
+          <p>
+            Devam etmek için Discord hesabınla giriş yap. Yönlendirme Discord’un kendi sayfasında yapılır;
+            şifreni Weston asla görmez.
+          </p>
+
+          <div class="form-error" id="loginError" role="alert" hidden>
+            <span data-icon="alertCircle" data-size="17"></span>
+            <span id="loginErrorText"></span>
+          </div>
+
+          <div class="auth-form">
+            <a class="btn btn-discord btn-lg btn-block" id="discordLoginBtn" href="/auth/discord">
+              <span data-icon="discord" data-size="19"></span>
+              <span>Discord ile Giriş Yap</span>
+            </a>
+          </div>
+
+          <div class="auth-setup" id="setupNote" hidden>
+            <strong>Discord girişi henüz kurulmadı</strong>
+            <span id="setupText"></span>
+            <code id="setupRedirect"></code>
+          </div>
+
+          <p class="auth-note">
+            <span data-icon="info" data-size="15"></span>
+            <span>Weston yalnızca yönetici olduğun sunucuları listeler ve adına hiçbir mesaj göndermez.</span>
+          </p>
+
+          <a class="auth-back" href="/">
+            <span data-icon="chevronLeft" data-size="15"></span>
+            Tanıtım sayfasına dön
+          </a>
+        </section>
+      </div>
+    </div>
+
+    <p class="auth-footer">© 2026 Weston — Discord botu</p>
+  </body>
+</html>

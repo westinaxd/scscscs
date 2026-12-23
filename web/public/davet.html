@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08080c" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sunucuya Ekle — Weston</title>
+    <link rel="icon" type="image/png" href="/img/weston-logo-64.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/common.js" defer></script>
+    <script src="/js/davet.js" defer></script>
+  </head>
+  <body class="auth-page davet-page">
+    <div class="auth-shell davet-shell">
+      <div class="auth-top">
+        <a class="brand" href="/" aria-label="Weston ana sayfa">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/img/weston-logo-64.png" alt="" width="40" height="40" />
+          </span>
+          <span class="brand-text">
+            <strong>Weston</strong>
+            <small>Discord Botu</small>
+          </span>
+        </a>
+
+        <div class="davet-top-actions">
+          <span class="davet-user" id="davetUser" hidden>
+            <img id="davetUserAvatar" alt="" width="26" height="26" hidden />
+            <span id="davetUserName"></span>
+          </span>
+          <a class="back-link" href="/panel">
+            <span data-icon="layoutGrid" data-size="16"></span>
+            Panele dön
+          </a>
+        </div>
+      </div>
+
+      <main class="davet-card">
+        <div class="davet-head">
+          <span class="auth-lock" aria-hidden="true"><span data-icon="plus" data-size="21"></span></span>
+          <p class="eyebrow">Sunucu Ekle</p>
+          <h1>Weston’ı sunucuna ekle</h1>
+          <p class="davet-lead" id="davetLead">
+            Aşağıda Discord’da yönetici olduğun sunucuları görüyorsun. Weston’ın henüz bulunmadığı bir
+            sunucu varsa “Sunucuya Ekle”ye basıp botu davet etmen yeterli.
+          </p>
+        </div>
+
+        <div class="form-error" id="davetError" role="alert" hidden>
+          <span data-icon="alertCircle" data-size="17"></span>
+          <span id="davetErrorText"></span>
+        </div>
+
+        <div class="davet-toolbar">
+          <strong id="davetListTitle">Yönetici olduğun sunucular</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="davetRefresh">
+            <span data-icon="refresh" data-size="15"></span>
+            Listeyi Yenile
+          </button>
+        </div>
+
+        <div class="davet-list" id="davetList" aria-live="polite">
+          <div class="davet-loading">
+            <span class="spinner"></span>
+            <span>Sunucuların yükleniyor…</span>
+          </div>
+        </div>
+
+        <div class="davet-generic" id="davetGeneric" hidden>
+          <span>
+            <strong>Sunucun listede yok mu?</strong>
+            <small>
+              Discord’da yönetici olduğun başka bir sunucuya da Weston’ı ekleyebilirsin. Bağlantı, eklerken
+              hangi sunucuyu seçeceğini sorar.
+            </small>
+          </span>
+          <a
+            class="btn btn-secondary"
+            id="genericInvite"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-icon="externalLink" data-size="16"></span>
+            Sunucu Seçerek Ekle
+          </a>
+        </div>
+      </main>
+    </div>
+
+    <p class="auth-footer">© 2026 Weston — Discord botu</p>
+  </body>
+</html>

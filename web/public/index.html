@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08080c" />
+    <meta
+      name="description"
+      content="Weston; moderasyon, güvenlik, destek ve topluluk araçlarını tek bir Discord botunda toplar. Özellikleri web panelinden açıp kapatman yeterli."
+    />
+    <title>Weston — Discord Sunucun İçin Tek Panel</title>
+    <link rel="icon" type="image/png" href="/img/weston-logo-64.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/common.js" defer></script>
+    <script src="/js/site.js" defer></script>
+  </head>
+  <body class="landing">
+    <a class="skip-link" href="#main">İçeriğe geç</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Weston ana sayfa">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/img/weston-logo-64.png" alt="" width="40" height="40" />
+          </span>
+          <span class="brand-text">
+            <strong id="brandName">Weston</strong>
+            <small>Discord Botu</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" id="siteNav" aria-label="Ana menü">
+          <a href="#ozellikler">Özellikler</a>
+          <a href="#nasil">Nasıl Çalışır?</a>
+          <a href="#komutlar">Komutlar</a>
+          <a href="/panel" class="nav-panel">
+            <span data-icon="sliders" data-size="16"></span>
+            Kontrol Paneli
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="/panel" class="btn btn-ghost btn-sm hide-sm">
+            <span data-icon="sliders" data-size="16"></span>
+            Kontrol Paneli
+          </a>
+          <a href="/davet" id="inviteTop" class="btn btn-primary btn-sm invite-link">
+            <span data-icon="plus" data-size="16"></span>
+            Sunucuna Ekle
+          </a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="navToggle"
+            aria-label="Menüyü aç"
+            aria-expanded="false"
+            aria-controls="siteNav"
+          >
+            <span data-icon="menu"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <div class="hero-badges">
+              <span class="pill pill-live" id="heroStatusPill">
+                <span class="status-dot loading" id="heroStatusDot"></span>
+                <span id="heroStatusText">Durum kontrol ediliyor…</span>
+              </span>
+              <span class="pill pill-soft" id="heroTagPill">Discord Botu</span>
+            </div>
+
+            <h1>Sunucunun düzeni, <span class="gradient-text">tek panelde</span>.</h1>
+
+            <p class="hero-lead" id="heroDescription">
+              Weston; moderasyon, güvenlik, destek ve topluluk araçlarını tek bir botta toplar. Bir özelliği
+              açıp kapatmak için web paneline girmen yeterli.
+            </p>
+
+            <div class="hero-cta">
+              <a href="/davet" id="inviteHero" class="btn btn-primary btn-lg invite-link">
+                <span data-icon="plus"></span>
+                Sunucuna Ekle
+              </a>
+              <a href="/panel" class="btn btn-secondary btn-lg">
+                <span data-icon="sliders"></span>
+                Kontrol Panelini Aç
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <div>
+                <strong id="statCommands">—</strong>
+                <span>Slash komutu</span>
+              </div>
+              <div>
+                <strong id="statFeatures">—</strong>
+                <span>Özellik</span>
+              </div>
+              <div>
+                <strong id="statGuilds">—</strong>
+                <span>Aktif sunucu</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-hidden="true">
+            <div class="hero-float float-a">
+              <span class="float-icon"><span data-icon="badgeCheck" data-size="18"></span></span>
+              <span>
+                <strong>Değişiklikler hemen geçerli</strong>
+                <small>Panel ve bot aynı ayarları kullanır</small>
+              </span>
+            </div>
+
+            <div class="dash-preview">
+              <div class="dash-bar">
+                <span class="dash-dots"><i></i><i></i><i></i></span>
+                <span class="dash-url">localhost:3000/panel</span>
+              </div>
+
+              <div class="dash-body">
+                <div class="dash-side">
+                  <div class="dash-side-logo">
+                    <img src="/img/weston-logo-64.png" alt="" width="24" height="24" />
+                    <strong>Weston</strong>
+                  </div>
+                  <div class="dash-nav-item active"><i></i> Genel Bakış</div>
+                  <div class="dash-nav-item"><i></i> Özellikler</div>
+                  <div class="dash-nav-item"><i></i> Komutlar</div>
+                  <div class="dash-nav-item"><i></i> Bot Bilgisi</div>
+                  <div class="dash-nav-item"><i></i> Aktivite</div>
+                </div>
+
+                <div class="dash-main">
+                  <div class="dash-head">
+                    <strong>Sunucuya genel bakış</strong>
+                    <span><i></i> Bot çevrimiçi</span>
+                  </div>
+
+                  <div class="dash-stats">
+                    <div class="dash-stat">
+                      <span>Özellik</span>
+                      <strong>12 modül</strong>
+                    </div>
+                    <div class="dash-stat">
+                      <span>Komutlar</span>
+                      <strong>Tek katalog</strong>
+                    </div>
+                    <div class="dash-stat">
+                      <span>Kaydetme</span>
+                      <strong>Anında</strong>
+                    </div>
+                  </div>
+
+                  <div class="dash-list">
+                    <div class="dash-row">
+                      <span class="dash-row-icon red"><span data-icon="shield" data-size="15"></span></span>
+                      <span class="dash-row-text">
+                        <strong>AutoMod &amp; Guard</strong>
+                        <small>Filtreler ve koruma kalkanı</small>
+                      </span>
+                      <span class="fake-switch"></span>
+                    </div>
+                    <div class="dash-row">
+                      <span class="dash-row-icon violet"><span data-icon="lifeBuoy" data-size="15"></span></span>
+                      <span class="dash-row-text">
+                        <strong>Ticket &amp; Destek</strong>
+                        <small>Kategoriler, formlar, döküm kaydı</small>
+                      </span>
+                      <span class="fake-switch"></span>
+                    </div>
+                    <div class="dash-row">
+                      <span class="dash-row-icon green"><span data-icon="userCheck" data-size="15"></span></span>
+                      <span class="dash-row-text">
+                        <strong>Kayıt &amp; Karşılama</strong>
+                        <small>Otomatik rol, isim ve karşılama</small>
+                      </span>
+                      <span class="fake-switch"></span>
+                    </div>
+                    <div class="dash-row">
+                      <span class="dash-row-icon amber"><span data-icon="mic" data-size="15"></span></span>
+                      <span class="dash-row-text">
+                        <strong>Özel Ses Odaları</strong>
+                        <small>TempVoice oda paneli</small>
+                      </span>
+                      <span class="fake-switch off"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-float float-b">
+              <span class="float-icon"><span data-icon="zap" data-size="18"></span></span>
+              <span>
+                <strong>Aç, kapat, düzenle</strong>
+                <small>Kaydettiğin an botta geçerli olur</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Öne çıkanlar">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <span class="trust-icon"><span data-icon="sliders" data-size="19"></span></span>
+            <span>
+              <strong>12 özellik, tek panel</strong>
+              <span>Aç, kapat, ayrıntıları düzenle</span>
+            </span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon"><span data-icon="badgeCheck" data-size="19"></span></span>
+            <span>
+              <strong>Kaydettiğin an geçerli</strong>
+              <span>Bot ve panel aynı ayarları kullanır</span>
+            </span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon"><span data-icon="activity" data-size="19"></span></span>
+            <span>
+              <strong>Bot çalışıyor mu?</strong>
+              <span>Panelden anlık durumunu görürsün</span>
+            </span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon"><span data-icon="lock" data-size="19"></span></span>
+            <span>
+              <strong>Güvenli giriş</strong>
+              <span>Discord ile yetki, işlem kaydı</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ozellikler">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Özellikler</p>
+            <h2>Topluluğunu yönetmek için ihtiyacın olan her şey.</h2>
+            <p>
+              Her modülün kendi ayarları var. Panelde yaptığın değişiklikler botun kullandığı ayarlara
+              doğrudan yazılır; ayrıca bir şey yapmana gerek kalmaz.
+            </p>
+          </div>
+
+          <div class="feature-filter" id="featureFilter" role="group" aria-label="Özellik kategorileri"></div>
+          <div class="feature-grid" id="featureGrid" aria-live="polite">
+            <div class="empty-state">
+              <span class="spinner"></span>
+              <span>Özellikler yükleniyor…</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="nasil">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">Nasıl Çalışır?</p>
+            <h2>Kurulum üç adım sürüyor.</h2>
+            <p>
+              Önce Discord hesabınla giriş yap, sonra Weston’ı sunucuna ekle. Ayarları düzenlemek için tek
+              yapman gereken panele dönmek.
+            </p>
+          </div>
+
+          <div class="steps">
+            <article class="step-card reveal">
+              <span class="step-no">01</span>
+              <span class="step-icon step-arrow" aria-hidden="true"><span data-icon="userCheck" data-size="20"></span></span>
+              <h3>Discord ile giriş yap</h3>
+              <p>
+                Hesabınla kısa bir yetkilendirme yaparsın. Weston yalnızca yönetici olduğun sunucuları
+                görebilir; başka hiçbir şeye erişemez.
+              </p>
+            </article>
+            <article class="step-card reveal">
+              <span class="step-no">02</span>
+              <span class="step-icon step-arrow" aria-hidden="true"><span data-icon="plus" data-size="20"></span></span>
+              <h3>Botu sunucuna ekle</h3>
+              <p>
+                Yönettiğin sunuculardan birini seçip Weston’ı davet et. Gerekli izinler ve slash komutları
+                otomatik olarak ayarlanır.
+              </p>
+            </article>
+            <article class="step-card reveal">
+              <span class="step-no">03</span>
+              <span class="step-icon step-arrow" aria-hidden="true"><span data-icon="sliders" data-size="20"></span></span>
+              <h3>Özellikleri dilediğin gibi ayarla</h3>
+              <p>
+                AutoMod’dan Ticket’a, kayıt sisteminden geçici ses odalarına kadar tüm modülleri açıp
+                kapat; kanal, rol ve mesaj ayarlarını düzenle. Kaydettiğin an botta geçerli olur.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="komutlar">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Komutlar</p>
+            <h2>Sunucunda kullanabileceğin komutlar.</h2>
+            <p>
+              Weston’ın herkese açık komutlarına buradan göz atabilirsin. Arama yapabilir, kategori
+              seçebilir ve alt komutların ne işe yaradığına bakabilirsin.
+            </p>
+          </div>
+
+          <div class="commands-toolbar reveal">
+            <label class="search-box" for="commandSearch">
+              <span class="search-icon"><span data-icon="search" data-size="17"></span></span>
+              <input
+                type="search"
+                id="commandSearch"
+                class="search-input"
+                placeholder="Komut adı ya da açıklamasında ara…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+            <div class="chip-row" id="commandFilter" role="group" aria-label="Komut kategorileri"></div>
+          </div>
+
+          <p class="result-note" id="commandCount">Komutlar yükleniyor…</p>
+          <div class="command-grid" id="commandGrid" aria-live="polite">
+            <div class="empty-state">
+              <span class="spinner"></span>
+              <span>Komutlar yükleniyor…</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container">
+          <div class="cta-inner reveal">
+            <div class="cta-copy">
+              <p class="eyebrow">Hazırsan başlayalım</p>
+              <h2>Weston’ı sunucunla tanıştır.</h2>
+              <p>Discord ile giriş yap, sunucunu seç ve botu ekle. Ayarların hepsi panelde seni bekliyor.</p>
+            </div>
+            <div class="cta-actions">
+              <a href="/davet" id="inviteBottom" class="btn btn-primary btn-lg invite-link">
+                <span data-icon="plus"></span>
+                Sunucuna Ekle
+              </a>
+              <a href="/panel" class="btn btn-secondary btn-lg">
+                <span data-icon="sliders"></span>
+                Kontrol Paneli
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-intro">
+          <a class="footer-brand" href="/">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="/img/weston-logo-64.png" alt="" width="32" height="32" />
+            </span>
+            <strong>Weston</strong>
+          </a>
+          <p class="footer-note">
+            Weston; Discord sunucunun moderasyonunu, desteğini ve topluluk araçlarını tek panelde toplayan
+            bir bot.
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Alt menü">
+          <a href="#ozellikler">Özellikler</a>
+          <a href="#komutlar">Komutlar</a>
+          <a href="/panel">Kontrol Paneli</a>
+          <a href="/giris">Giriş Yap</a>
+        </nav>
+        <span class="footer-copy">© 2026 Weston</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08080c" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sahip Girişi — Weston</title>
+    <link rel="icon" type="image/png" href="/img/weston-logo-64.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/common.js" defer></script>
+    <script src="/js/sahip.js" defer></script>
+  </head>
+  <body class="auth-page">
+    <div class="auth-shell">
+      <div class="auth-top">
+        <a class="brand" href="/" aria-label="Weston ana sayfa">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/img/weston-logo-64.png" alt="" width="40" height="40" />
+          </span>
+          <span class="brand-text">
+            <strong>Weston</strong>
+            <small>Bot Sahibi Paneli</small>
+          </span>
+        </a>
+        <a class="back-link" href="/">
+          <span data-icon="chevronLeft" data-size="16"></span>
+          Ana sayfaya dön
+        </a>
+      </div>
+
+      <div class="auth-card">
+        <aside class="auth-side">
+          <p class="eyebrow">Sahip Paneli</p>
+          <h2>Botun bulunduğu tüm sunucular tek ekranda.</h2>
+          <p>
+            Bu sayfa yalnızca botun sahibi için ayrılmıştır. Giriş yaptığında Weston’ın bulunduğu her
+            sunucuya ulaşabilir, özellikleri tek tek ya da toplu olarak yönetebilirsin.
+          </p>
+
+          <div class="auth-points">
+            <div class="auth-point">
+              <span class="auth-point-icon"><span data-icon="key" data-size="17"></span></span>
+              <span>
+                <strong>Tüm sunucular</strong>
+                <small>Sunucu listesi, botun bağlı olduğu sunucuların tamamını gösterir.</small>
+              </span>
+            </div>
+            <div class="auth-point">
+              <span class="auth-point-icon"><span data-icon="lock" data-size="17"></span></span>
+              <span>
+                <strong>Şifreyle korunur</strong>
+                <small>Oturum, imzalı ve HttpOnly bir çerezle 12 saat boyunca geçerli olur.</small>
+              </span>
+            </div>
+            <div class="auth-point">
+              <span class="auth-point-icon"><span data-icon="shield" data-size="17"></span></span>
+              <span>
+                <strong>Deneme sınırı</strong>
+                <small>15 dakika içinde 8 hatalı denemeden sonra giriş geçici olarak kilitlenir.</small>
+              </span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="auth-form-panel">
+          <span class="auth-lock" aria-hidden="true"><span data-icon="lock" data-size="21"></span></span>
+          <h1>Sahip girişi</h1>
+          <p>Devam etmek için panel şifreni gir.</p>
+
+          <form class="auth-form" id="loginForm" method="post" action="/api/login">
+            <div class="field">
+              <label class="field-label" for="password">Panel şifresi</label>
+              <div class="password-field">
+                <input
+                  class="input"
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Panel şifresini gir"
+                  autocomplete="current-password"
+                  maxlength="200"
+                  required
+                  autofocus
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  id="togglePassword"
+                  aria-label="Şifreyi göster"
+                  aria-pressed="false"
+                >
+                  <span data-icon="eye" data-size="18"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-error" id="loginError" role="alert" hidden>
+              <span data-icon="alertCircle" data-size="17"></span>
+              <span id="loginErrorText"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginSubmit">
+              <span id="loginSubmitIcon" data-icon="key" data-size="18"></span>
+              <span id="loginSubmitText">Sahip Paneline Gir</span>
+            </button>
+          </form>
+
+          <p class="auth-note">
+            <span data-icon="info" data-size="15"></span>
+            <span>
+              Bu adres hiçbir menüde ya da sayfada bağlantılı değildir. Yalnızca botun sahibi buradan giriş
+              yapabilir.
+            </span>
+          </p>
+
+          <a class="auth-back" href="/">
+            <span data-icon="chevronLeft" data-size="15"></span>
+            Tanıtım sayfasına dön
+          </a>
+        </section>
+      </div>
+    </div>
+
+    <p class="auth-footer">© 2026 Weston — Discord botu</p>
+  </body>
+</html>
